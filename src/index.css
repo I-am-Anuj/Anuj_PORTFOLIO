@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-obsidian text-ink font-body antialiased;
+    background-color: #07070a;
+  }
+  ::selection {
+    background: rgba(245, 165, 36, 0.28);
+    color: #f2f1ed;
+  }
+  :focus-visible {
+    outline: 2px solid #33e6d8;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07070a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #22222e;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #33333f;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply relative rounded-2xl border border-slate-border bg-white/[0.02] backdrop-blur-xl shadow-panel;
+  }
+  .schematic-bg {
+    background-image: theme('backgroundImage.grid-schematic');
+    background-size: theme('backgroundSize.schematic');
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] tracking-[0.14em] uppercase text-cyan/80 flex items-center gap-2.5;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: theme('colors.amber.DEFAULT');
+    display: inline-block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
